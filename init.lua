@@ -532,6 +532,12 @@ do
     },
     extensions = {
       ['ui-select'] = { require('telescope.themes').get_dropdown() },
+      -- Undo tree browser (plugin installed + loaded in lua/custom/plugins/telescope-undo.lua)
+      undo = {
+        side_by_side = true,
+        layout_strategy = 'vertical',
+        layout_config = { preview_height = 0.6 },
+      },
     },
   }
 
