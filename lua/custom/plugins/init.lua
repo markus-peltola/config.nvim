@@ -5,8 +5,11 @@
 -- Iterate over sibling .lua files in this directory; each is responsible for
 -- its own `vim.pack.add` + setup calls.
 local plugins_dir = vim.fs.joinpath(vim.fn.stdpath 'config', 'lua', 'custom', 'plugins')
-for file_name, type in vim.fs.dir(plugins_dir) do
-  if type == 'file' and file_name:match '%.lua$' and file_name ~= 'init.lua' then require('custom.plugins.' .. file_name:gsub('%.lua$', '')) end
+for file_name, type in vim.fs.dir(plugins_dir, { follow = true }) do
+  if (type == 'file' or type == 'link') and file_name:match '%.lua$' and file_name ~= 'init.lua' then
+    local module = file_name:gsub('%.lua$', '')
+    require('custom.plugins.' .. module)
+  end
 end
 
 -- ============================================================
