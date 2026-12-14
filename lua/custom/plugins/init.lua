@@ -2,8 +2,8 @@
 -- See the kickstart.nvim README for more information.
 -- This kickstart uses `vim.pack` (Neovim 0.12+), not lazy.nvim.
 
--- Iterate over sibling .lua files in this directory; each is responsible for
--- its own `vim.pack.add` + setup calls.
+-- Iterate over all Lua files in the plugins directory and load them.
+-- `vim.fs.dir()` iteration order is unspecified and must not be relied upon.
 local plugins_dir = vim.fs.joinpath(vim.fn.stdpath 'config', 'lua', 'custom', 'plugins')
 for file_name, type in vim.fs.dir(plugins_dir, { follow = true }) do
   if (type == 'file' or type == 'link') and file_name:match '%.lua$' and file_name ~= 'init.lua' then
