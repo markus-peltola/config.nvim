@@ -36,13 +36,22 @@ vim.api.nvim_create_autocmd('FileType', {
 -- ============================================================
 vim.keymap.set('n', 'n', 'nzz', { desc = 'Search next and center screen' })
 vim.keymap.set('n', 'N', 'Nzz', { desc = 'Search previous and center screen' })
-vim.keymap.set('n', '<leader>bd', ':bd<CR>', { desc = '[B]uffer [D]elete' })
-vim.keymap.set('n', 's', function() require('which-key').show('s', { mode = 'n', auto = true }) end, { desc = 'Surround' })
-vim.keymap.set('x', 's', function() require('which-key').show('s', { mode = 'v', auto = true }) end, { desc = 'Surround' })
+require('which-key').add { { '<leader>b', group = '[B]uffer' } }
+vim.keymap.set('n', '<leader>bd', ':bd<CR>', { silent = true, desc = '[B]uffer [D]elete' })
+vim.keymap.set('n', 's', function() require('which-key').show({ keys = 's', mode = 'n', auto = true }) end, { desc = 'Surround' })
+vim.keymap.set('x', 's', function() require('which-key').show({ keys = 's', mode = 'x', auto = true }) end, { desc = 'Surround' })
 
 require('which-key').add { { '<leader>c', group = '[C]ode' } }
 
 local function gh(repo) return 'https://github.com/' .. repo end
+
+-- ============================================================
+-- Plugins
+-- ============================================================
+require('which-key').add({ { '<leader>p', group = '[P]lugins' } })
+vim.keymap.set('n', '<leader>pu', function() vim.pack.update() end, { desc = 'Plugins: update' })
+vim.keymap.set('n', '<leader>pl', function() vim.print(vim.pack.get()) end, { desc = 'Plugins: list' })
+vim.keymap.set('n', '<leader>pU', function() vim.pack.update(nil, { force = true }) end, { desc = 'Plugins: update (no review)' })
 
 -- ============================================================
 -- GitHub Copilot
@@ -173,5 +182,5 @@ require('gitblame').setup {
   date_format = '%r',
   virtual_text_column = 1,
 }
-vim.keymap.set('n', '<leader>cb', ':GitBlameToggle<CR>', { desc = 'Toggle Git [B]lame' })
-vim.keymap.set('n', '<leader>cc', ':GitBlameCopyCommitURL<CR>', { desc = '[C]opy commit URL' })
+vim.keymap.set('n', '<leader>cb', ':GitBlameToggle<CR>', { silent = true, desc = 'Toggle Git [B]lame' })
+vim.keymap.set('n', '<leader>cc', ':GitBlameCopyCommitURL<CR>', { silent = true, desc = '[C]opy commit URL' })
